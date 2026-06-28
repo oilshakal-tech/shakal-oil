@@ -1,16 +1,16 @@
-// firebase-config.js
+// firebase-config.js - شاكال للزيوت
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// 🔥 ضع هنا بيانات مشروع Firebase الخاص بك
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAf2PAQhCVSHYuhV2sqb4-dwGt2vFXa6nU",
+  authDomain: "shakal-oil.firebaseapp.com",
+  projectId: "shakal-oil",
+  storageBucket: "shakal-oil.firebasestorage.app",
+  messagingSenderId: "416093218862",
+  appId: "1:416093218862:web:6c5732df977b49414517bf",
+  measurementId: "G-JX9L7PC4WK"
 };
 
 const app = initializeApp(firebaseConfig);
