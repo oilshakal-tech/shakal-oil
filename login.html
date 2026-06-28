@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>تسجيل الدخول - شاكال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 24px 60px; background: radial-gradient(ellipse at 50% 0%, rgba(255,140,0,0.10) 0%, transparent 60%), var(--dark); }
+    .auth-card { width: 100%; max-width: 440px; padding: 44px 36px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); border-radius: 20px; backdrop-filter: blur(20px); }
+    .auth-logo { text-align: center; margin-bottom: 28px; }
+    .auth-logo svg { width: 70px; height: 70px; filter: drop-shadow(0 0 14px rgba(255,215,0,0.4)); }
+    .auth-title { font-size: 1.6rem; font-weight: 900; text-align: center; margin-bottom: 6px; }
+    .auth-sub { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 28px; }
+    .auth-tabs { display: flex; gap: 8px; margin-bottom: 28px; background: rgba(255,255,255,0.03); border-radius: 12px; padding: 4px; }
+    .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 9px; font-family: 'Cairo',sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.3s; background: transparent; color: var(--text-muted); }
+    .tab-btn.active { background: linear-gradient(135deg,var(--gold),var(--gold3)); color: #000; }
+    .auth-footer { text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.85rem; }
+    .auth-footer a { color: var(--gold); font-weight: 600; }
+    .admin-link { display: block; text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 0.8rem; }
+    .admin-link a { color: var(--gold2); }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text-muted); font-size: 0.8rem; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background: var(--glass-border); }
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 60 60" fill="none"><defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs><path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#lg)"/><path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#lg)"/><path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#lg)"/><ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/><ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/><path d="M26 29 Q30 32 34 29" stroke="#050505" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#lg)"/></svg>
+      </div>
+      <div class="logo-text"><span class="logo-ar">شاكال</span><span class="logo-en">SHAKAL OIL</span></div>
+    </a>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg viewBox="0 0 60 60" fill="none"><defs><linearGradient id="alg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs><path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#alg)"/><path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#alg)"/><path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#alg)"/><ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/><ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/><path d="M26 29 Q30 32 34 29" stroke="#050505" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#alg)"/></svg>
+    </div>
+    <h1 class="auth-title">أهلاً بك 👋</h1>
+    <p class="auth-sub">سجّل دخولك لإدارة مواعيدك</p>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="showTab('login')">تسجيل الدخول</button>
+      <button class="tab-btn" onclick="showTab('register')">حساب جديد</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginTab">
+      <form id="loginForm">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" name="email" placeholder="example@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" name="password" placeholder="••••••••" required/>
+        </div>
+        <button type="submit" class="btn-gold btn-full" style="margin-top:8px">🔑 تسجيل الدخول</button>
+        <div id="loginMsg" class="form-msg"></div>
+      </form>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="registerTab" style="display:none">
+      <form id="registerForm">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" name="name" placeholder="اسمك الكريم" required/>
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" name="phone" placeholder="+964 7XX XXX XXXX" required/>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" name="email" placeholder="example@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" name="password" placeholder="6 أحرف على الأقل" required minlength="6"/>
+        </div>
+        <button type="submit" class="btn-gold btn-full" style="margin-top:8px">✅ إنشاء الحساب</button>
+        <div id="registerMsg" class="form-msg"></div>
+      </form>
+    </div>
+
+    <div class="admin-link">
+      <a href="admin-login.html">🔐 دخول الإدارة</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(tab) {
+  document.getElementById('loginTab').style.display = tab==='login'?'block':'none';
+  document.getElementById('registerTab').style.display = tab==='register'?'block':'none';
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',(tab==='login'&&i===0)||(tab==='register'&&i===1)));
+}
+
+// Particles
+const pc = document.getElementById('particles');
+for(let i=0;i<15;i++){
+  const p=document.createElement('div');p.className='particle';
+  const s=Math.random()*3+1;
+  p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*8}s;opacity:${Math.random()*0.4+0.1};`;
+  pc.appendChild(p);
+}
+
+// Firebase Auth
+async function initAuth() {
+  try {
+    const { auth } = await import('./firebase-config.js');
+    const { createUserWithEmailAndPassword, signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+    const { db } = await import('./firebase-config.js');
+    const { doc, setDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+
+    // Check if already logged in
+    auth.onAuthStateChanged(user => {
+      if (user) window.location.href = 'dashboard.html';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async(e) => {
+      e.preventDefault();
+      const {email,password} = Object.fromEntries(new FormData(e.target));
+      const msg = document.getElementById('loginMsg');
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        window.location.href = 'dashboard.html';
+      } catch(err) {
+        msg.textContent = '❌ البريد أو كلمة المرور غير صحيحة';
+        msg.className = 'form-msg error';
+      }
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', async(e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      const msg = document.getElementById('registerMsg');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, data.email, data.password);
+        await setDoc(doc(db, 'users', cred.user.uid), {
+          name: data.name, phone: data.phone, email: data.email,
+          role: 'customer', createdAt: serverTimestamp()
+        });
+        window.location.href = 'dashboard.html';
+      } catch(err) {
+        msg.textContent = '❌ ' + (err.code === 'auth/email-already-in-use' ? 'هذا البريد مسجّل مسبقاً' : 'حدث خطأ، حاول مرة أخرى');
+        msg.className = 'form-msg error';
+      }
+    });
+  } catch(e) {
+    console.warn('Firebase not configured yet');
+  }
+}
+initAuth();
+</script>
+</body>
+</html>

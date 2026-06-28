@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>لوحة الإدارة - شاكال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .dash-layout{display:flex;min-height:100vh;padding-top:70px;}
+    .sidebar{width:260px;position:fixed;top:70px;right:0;bottom:0;background:rgba(255,255,255,0.03);border-left:1px solid rgba(255,50,50,0.2);backdrop-filter:blur(20px);padding:20px 14px;display:flex;flex-direction:column;gap:5px;overflow-y:auto;z-index:100;}
+    .sidebar-logo{text-align:center;padding:12px;margin-bottom:8px;}
+    .sidebar-logo h3{color:#ff5555;font-size:1rem;font-weight:800;}
+    .sidebar-logo p{color:var(--text-muted);font-size:0.75rem;}
+    .sidebar-btn{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;border:none;background:transparent;color:var(--text-muted);font-family:'Cairo',sans-serif;font-size:0.88rem;font-weight:600;cursor:pointer;transition:all 0.3s;text-align:right;width:100%;}
+    .sidebar-btn:hover,.sidebar-btn.active{background:rgba(255,50,50,0.08);color:#ff8888;border:1px solid rgba(255,50,50,0.2);}
+    .sidebar-divider{height:1px;background:rgba(255,50,50,0.1);margin:6px 0;}
+    .logout-btn{color:#ff5555!important;margin-top:auto;}
+    .dash-main{margin-right:260px;flex:1;padding:28px 24px;}
+    .dash-header{margin-bottom:28px;}
+    .dash-header h1{font-size:1.7rem;font-weight:900;}
+    .dash-header span{color:#ff5555;}
+    .dash-header p{color:var(--text-muted);font-size:0.88rem;margin-top:3px;}
+    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px;}
+    .stat-box{padding:20px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid var(--glass-border);}
+    .stat-box-val{font-size:2rem;font-weight:900;}
+    .stat-box-label{color:var(--text-muted);font-size:0.8rem;margin-top:3px;}
+    .dash-section{display:none;}
+    .dash-section.active{display:block;}
+    .section-title{font-size:1.25rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+    .section-title span{color:#ff5555;}
+    /* Tables */
+    .data-table{width:100%;border-collapse:collapse;}
+    .data-table th{padding:12px 14px;text-align:right;background:rgba(255,50,50,0.06);color:#ff8888;font-size:0.82rem;font-weight:700;border-bottom:1px solid rgba(255,50,50,0.1);}
+    .data-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text);font-size:0.85rem;vertical-align:middle;}
+    .data-table tr:hover td{background:rgba(255,255,255,0.02);}
+    .table-wrap{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);overflow-x:auto;}
+    .badge{display:inline-block;padding:4px 10px;border-radius:50px;font-size:0.72rem;font-weight:700;}
+    .badge-pending{background:rgba(255,165,0,0.15);color:#FFA500;border:1px solid rgba(255,165,0,0.25);}
+    .badge-confirmed{background:rgba(76,175,80,0.15);color:#4CAF50;border:1px solid rgba(76,175,80,0.25);}
+    .badge-done{background:rgba(136,136,255,0.15);color:#8888ff;border:1px solid rgba(136,136,255,0.25);}
+    .badge-admin{background:rgba(255,50,50,0.15);color:#ff5555;border:1px solid rgba(255,50,50,0.25);}
+    .badge-customer{background:rgba(255,215,0,0.1);color:var(--gold);border:1px solid rgba(255,215,0,0.2);}
+    .action-btn{padding:5px 12px;border-radius:7px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:0.78rem;font-weight:700;transition:all 0.2s;margin:0 2px;}
+    .btn-confirm{background:rgba(76,175,80,0.15);color:#4CAF50;border:1px solid rgba(76,175,80,0.3);}
+    .btn-confirm:hover{background:#4CAF50;color:#000;}
+    .btn-done{background:rgba(136,136,255,0.15);color:#8888ff;border:1px solid rgba(136,136,255,0.3);}
+    .btn-done:hover{background:#8888ff;color:#000;}
+    .btn-delete{background:rgba(255,50,50,0.1);color:#ff5555;border:1px solid rgba(255,50,50,0.2);}
+    .btn-delete:hover{background:#ff5555;color:#fff;}
+    .search-bar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+    .search-bar input{flex:1;min-width:200px;padding:10px 16px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.04);color:var(--text);font-family:'Cairo',sans-serif;font-size:0.9rem;outline:none;}
+    .search-bar input:focus{border-color:rgba(255,50,50,0.4);}
+    .empty-state{text-align:center;padding:50px 20px;color:var(--text-muted);}
+    .msg-preview{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    @media(max-width:768px){.sidebar{width:100%;position:relative;top:0;border-left:none;border-bottom:1px solid var(--glass-border);flex-direction:row;flex-wrap:wrap;padding:8px;}.sidebar-logo{display:none;}.dash-main{margin-right:0;padding:16px;}.dash-layout{flex-direction:column;}}
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar"><div class="nav-container"><a href="index.html" class="logo-wrap"><div class="logo-icon"><svg viewBox="0 0 60 60" fill="none"><defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs><path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#lg)"/><path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#lg)"/><path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#lg)"/><ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/><ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/><path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#lg)"/></svg></div><div class="logo-text"><span class="logo-ar">شاكال</span><span class="logo-en">SHAKAL OIL</span></div></a><span style="color:#ff5555;font-weight:700;font-size:0.85rem;">🛡️ لوحة الإدارة</span></div></nav>
+
+<div class="dash-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><h3>🛡️ الإدارة</h3><p>SHAKAL ADMIN</p></div>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-btn active" onclick="showSection('overview')"><span>📊</span> الإحصائيات</button>
+    <button class="sidebar-btn" onclick="showSection('appointments')"><span>📅</span> المواعيد</button>
+    <button class="sidebar-btn" onclick="showSection('users')"><span>👥</span> العملاء</button>
+    <button class="sidebar-btn" onclick="showSection('messages')"><span>💬</span> الرسائل</button>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-btn logout-btn" onclick="adminLogout()"><span>🚪</span> تسجيل الخروج</button>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <div class="dash-section active" id="section-overview">
+      <div class="dash-header"><h1>لوحة <span>الإدارة</span></h1><p>مرحباً بك، يمكنك إدارة كل شيء من هنا</p></div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-box-val" id="statUsers" style="color:var(--gold)">0</div><div class="stat-box-label">👥 إجمالي العملاء</div></div>
+        <div class="stat-box"><div class="stat-box-val" id="statAppts" style="color:#4CAF50">0</div><div class="stat-box-label">📅 إجمالي المواعيد</div></div>
+        <div class="stat-box"><div class="stat-box-val" id="statPending" style="color:#FFA500">0</div><div class="stat-box-label">⏳ بانتظار التأكيد</div></div>
+        <div class="stat-box"><div class="stat-box-val" id="statMsgs" style="color:#8888ff">0</div><div class="stat-box-label">💬 الرسائل الواردة</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:700px;">
+        <div style="padding:20px;border-radius:14px;background:rgba(255,215,0,0.04);border:1px solid rgba(255,215,0,0.1);">
+          <h3 style="color:var(--gold);margin-bottom:12px;font-size:0.95rem;">⚡ إجراءات سريعة</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="sidebar-btn" onclick="showSection('appointments')" style="border:1px solid rgba(255,215,0,0.2);">📅 عرض المواعيد</button>
+            <button class="sidebar-btn" onclick="showSection('users')" style="border:1px solid rgba(255,215,0,0.2);">👥 عرض العملاء</button>
+            <button class="sidebar-btn" onclick="showSection('messages')" style="border:1px solid rgba(255,215,0,0.2);">💬 عرض الرسائل</button>
+          </div>
+        </div>
+        <div style="padding:20px;border-radius:14px;background:rgba(255,50,50,0.04);border:1px solid rgba(255,50,50,0.1);">
+          <h3 style="color:#ff5555;margin-bottom:12px;font-size:0.95rem;">📞 للتواصل السريع</h3>
+          <p style="color:var(--text-muted);font-size:0.82rem;line-height:1.7;">يمكنك التواصل مع العملاء عبر الواتساب مباشرة من قائمة المواعيد</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="dash-section" id="section-appointments">
+      <div class="section-title">📅 <span>إدارة المواعيد</span></div>
+      <div class="search-bar">
+        <input type="text" id="apptSearch" placeholder="🔍 ابحث بالاسم أو الخدمة..." oninput="filterTable('apptTable',this.value)"/>
+        <select id="apptFilter" onchange="filterByStatus()" style="padding:10px 14px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.04);color:var(--text);font-family:'Cairo',sans-serif;">
+          <option value="all">كل الحالات</option>
+          <option value="pending">⏳ معلّق</option>
+          <option value="confirmed">✅ مؤكد</option>
+          <option value="done">✔️ منجز</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="apptTable">
+          <thead><tr><th>#</th><th>العميل</th><th>الخدمة</th><th>السيارة</th><th>التاريخ</th><th>الوقت</th><th>الهاتف</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="apptBody"><tr><td colspan="9" class="empty-state">جاري التحميل...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="dash-section" id="section-users">
+      <div class="section-title">👥 <span>العملاء المسجّلون</span></div>
+      <div class="search-bar">
+        <input type="text" id="userSearch" placeholder="🔍 ابحث بالاسم أو البريد..." oninput="filterTable('userTable',this.value)"/>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="userTable">
+          <thead><tr><th>#</th><th>الاسم</th><th>البريد الإلكتروني</th><th>الهاتف</th><th>الصلاحية</th><th>تاريخ التسجيل</th></tr></thead>
+          <tbody id="userBody"><tr><td colspan="6" class="empty-state">جاري التحميل...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="dash-section" id="section-messages">
+      <div class="section-title">💬 <span>الرسائل الواردة</span></div>
+      <div class="table-wrap">
+        <table class="data-table" id="msgTable">
+          <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>الرسالة</th><th>التاريخ</th><th>إجراء</th></tr></thead>
+          <tbody id="msgBody"><tr><td colspan="6" class="empty-state">جاري التحميل...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+const pc=document.getElementById('particles');
+for(let i=0;i<15;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*3+1;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*8}s;`;pc.appendChild(p);}
+
+const svcLabels={oil_change:'تبديل الزيت',filter_change:'تبديل الفلاتر',coolant:'ماء التبريد',tires:'نفخ الإطارات',battery:'فحص البطارية',full_service:'صيانة شاملة'};
+let allAppts=[], allUsers=[], allMsgs=[];
+
+function showSection(id) {
+  document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id)?.classList.add('active');
+  event?.target?.classList.add('active');
+}
+
+function filterTable(tableId, val) {
+  const tbody = document.getElementById(tableId).querySelector('tbody');
+  Array.from(tbody.rows).forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(val.toLowerCase()) ? '' : 'none';
+  });
+}
+
+async function initAdmin() {
+  try {
+    const { auth, db, onAuthStateChanged } = await import('./firebase-config.js');
+    const { doc, getDoc, collection, getDocs, updateDoc, deleteDoc, orderBy, query } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+
+    onAuthStateChanged(auth, async(user) => {
+      if(!user){window.location.href='admin-login.html';return;}
+      const snap = await getDoc(doc(db,'users',user.uid));
+      if(!snap.exists()||snap.data().role!=='admin'){window.location.href='admin-login.html';return;}
+
+      // Load all data
+      await Promise.all([loadAppts(db,collection,getDocs,updateDoc,deleteDoc),loadUsers(db,collection,getDocs),loadMsgs(db,collection,getDocs,deleteDoc)]);
+    });
+  } catch(e){ window.location.href='admin-login.html'; }
+}
+
+async function loadAppts(db,collection,getDocs,updateDoc,deleteDoc) {
+  try {
+    const snap = await getDocs(collection(db,'appointments'));
+    allAppts=[];
+    snap.forEach(d=>allAppts.push({id:d.id,...d.data()}));
+    allAppts.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderAppts(allAppts,updateDoc,deleteDoc);
+    document.getElementById('statAppts').textContent=allAppts.length;
+    document.getElementById('statPending').textContent=allAppts.filter(a=>a.status==='pending').length;
+  } catch(e){}
+}
+
+function renderAppts(data,updateDoc,deleteDoc) {
+  const { db } = window.__fb || {};
+  const tbody = document.getElementById('apptBody');
+  if(!data.length){tbody.innerHTML='<tr><td colspan="9"><div class="empty-state"><div>📭</div><p>لا توجد مواعيد</p></div></td></tr>';return;}
+  tbody.innerHTML = data.map((a,i)=>`
+    <tr id="row-${a.id}">
+      <td>${i+1}</td>
+      <td><strong>${a.userName||'--'}</strong><br/><span style="color:var(--text-muted);font-size:0.75rem;">${a.userEmail||''}</span></td>
+      <td>${svcLabels[a.service]||a.service||'--'}</td>
+      <td>${a.carType||'--'}</td>
+      <td>${a.date||'--'}</td>
+      <td>${a.time||'--'}</td>
+      <td>${a.userPhone?`<a href="https://wa.me/${a.userPhone.replace(/\D/g,'')}" target="_blank" style="color:var(--gold);font-size:0.8rem;">📱 ${a.userPhone}</a>`:'--'}</td>
+      <td><span class="badge badge-${a.status||'pending'}">${a.status==='confirmed'?'✅ مؤكد':a.status==='done'?'✔️ منجز':'⏳ معلّق'}</span></td>
+      <td>
+        ${a.status==='pending'?`<button class="action-btn btn-confirm" onclick="updateApptStatus('${a.id}','confirmed')">✅ تأكيد</button>`:''}
+        ${a.status==='confirmed'?`<button class="action-btn btn-done" onclick="updateApptStatus('${a.id}','done')">✔️ منجز</button>`:''}
+        <button class="action-btn btn-delete" onclick="deleteAppt('${a.id}')">🗑️ حذف</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.updateApptStatus = async(id, status) => {
+  try {
+    const { db } = await import('./firebase-config.js');
+    const { doc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    await updateDoc(doc(db,'appointments',id),{status});
+    const appt = allAppts.find(a=>a.id===id);
+    if(appt) appt.status = status;
+    const {updateDoc:ud,deleteDoc:dd} = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    renderAppts(allAppts,ud,dd);
+    document.getElementById('statPending').textContent=allAppts.filter(a=>a.status==='pending').length;
+  } catch(e){ alert('خطأ في التحديث'); }
+};
+
+window.deleteAppt = async(id) => {
+  if(!confirm('هل تريد حذف هذا الموعد؟'))return;
+  try {
+    const { db } = await import('./firebase-config.js');
+    const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    await deleteDoc(doc(db,'appointments',id));
+    allAppts = allAppts.filter(a=>a.id!==id);
+    const {updateDoc:ud,deleteDoc:dd} = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    renderAppts(allAppts,ud,dd);
+    document.getElementById('statAppts').textContent=allAppts.length;
+    document.getElementById('statPending').textContent=allAppts.filter(a=>a.status==='pending').length;
+  } catch(e){ alert('خطأ في الحذف'); }
+};
+
+async function loadUsers(db,collection,getDocs) {
+  try {
+    const snap = await getDocs(collection(db,'users'));
+    allUsers=[];
+    snap.forEach(d=>allUsers.push({id:d.id,...d.data()}));
+    document.getElementById('statUsers').textContent=allUsers.length;
+    const tbody = document.getElementById('userBody');
+    if(!allUsers.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><p>لا يوجد عملاء</p></div></td></tr>';return;}
+    tbody.innerHTML = allUsers.map((u,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${u.name||'--'}</strong></td>
+        <td>${u.email||'--'}</td>
+        <td>${u.phone||'--'}</td>
+        <td><span class="badge badge-${u.role||'customer'}">${u.role==='admin'?'🛡️ إدارة':'👤 عميل'}</span></td>
+        <td>${u.createdAt?.toDate?.()?.toLocaleDateString('ar-IQ')||'--'}</td>
+      </tr>
+    `).join('');
+  } catch(e){}
+}
+
+async function loadMsgs(db,collection,getDocs,deleteDoc) {
+  try {
+    const snap = await getDocs(collection(db,'messages'));
+    allMsgs=[];
+    snap.forEach(d=>allMsgs.push({id:d.id,...d.data()}));
+    allMsgs.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    document.getElementById('statMsgs').textContent=allMsgs.length;
+    const tbody = document.getElementById('msgBody');
+    if(!allMsgs.length){tbody.innerHTML='<tr><td colspan="6"><div class="empty-state"><p>لا توجد رسائل</p></div></td></tr>';return;}
+    tbody.innerHTML = allMsgs.map((m,i)=>`
+      <tr>
+        <td>${i+1}</td>
+        <td><strong>${m.name||'--'}</strong></td>
+        <td>${m.phone?`<a href="https://wa.me/${m.phone.replace(/\D/g,'')}" target="_blank" style="color:var(--gold);font-size:0.8rem;">📱 ${m.phone}</a>`:'--'}</td>
+        <td><div class="msg-preview" title="${m.message||''}">${m.message||'--'}</div></td>
+        <td>${m.createdAt?.toDate?.()?.toLocaleDateString('ar-IQ')||'--'}</td>
+        <td><button class="action-btn btn-delete" onclick="deleteMsg('${m.id}')">🗑️</button></td>
+      </tr>
+    `).join('');
+  } catch(e){}
+}
+
+window.deleteMsg = async(id) => {
+  if(!confirm('حذف الرسالة؟'))return;
+  try {
+    const { db } = await import('./firebase-config.js');
+    const { doc, deleteDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    await deleteDoc(doc(db,'messages',id));
+    document.getElementById(`msg-${id}`)?.remove();
+    allMsgs=allMsgs.filter(m=>m.id!==id);
+    document.getElementById('statMsgs').textContent=allMsgs.length;
+  } catch(e){}
+};
+
+async function adminLogout() {
+  try {
+    const { auth } = await import('./firebase-config.js');
+    const { signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+    await signOut(auth); window.location.href='index.html';
+  } catch(e){ window.location.href='index.html'; }
+}
+window.adminLogout = adminLogout;
+window.showSection = showSection;
+
+initAdmin();
+</script>
+</body>
+</html>

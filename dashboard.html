@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>لوحة تحكم الزبون - شاكال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { background: var(--dark); }
+    .dash-layout { display: flex; min-height: 100vh; padding-top: 70px; }
+    /* Sidebar */
+    .sidebar {
+      width: 260px; position: fixed; top: 70px; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.03); border-left: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px); padding: 28px 16px; display: flex;
+      flex-direction: column; gap: 6px; overflow-y: auto; z-index: 100;
+    }
+    .sidebar-user { padding: 16px; text-align: center; margin-bottom: 10px; }
+    .user-avatar {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 10px;
+      background: linear-gradient(135deg,var(--gold),var(--gold3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; font-weight: 900; color: #000;
+    }
+    .user-name { font-weight: 700; font-size: 1rem; }
+    .user-email { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+    .sidebar-divider { height: 1px; background: var(--glass-border); margin: 8px 0; }
+    .sidebar-btn {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border-radius: 10px; border: none; background: transparent;
+      color: var(--text-muted); font-family: 'Cairo',sans-serif; font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; transition: all 0.3s; text-align: right; width: 100%;
+    }
+    .sidebar-btn:hover, .sidebar-btn.active {
+      background: var(--glass-hover); color: var(--gold); border: 1px solid var(--glass-border);
+    }
+    .sidebar-btn .icon { font-size: 1.1rem; min-width: 22px; }
+    .logout-btn { color: #ff5555 !important; margin-top: auto; }
+    .logout-btn:hover { background: rgba(255,50,50,0.1) !important; border-color: rgba(255,50,50,0.3) !important; }
+
+    /* Main Content */
+    .dash-main { margin-right: 260px; flex: 1; padding: 32px 28px; }
+    .dash-header { margin-bottom: 32px; }
+    .dash-header h1 { font-size: 1.8rem; font-weight: 900; }
+    .dash-header span { color: var(--gold); }
+    .dash-header p { color: var(--text-muted); margin-top: 4px; }
+
+    /* Cards */
+    .info-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 18px; margin-bottom: 32px; }
+    .info-card {
+      padding: 22px 20px; border-radius: 14px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border); backdrop-filter: blur(10px);
+    }
+    .info-card-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+    .info-card-value { font-size: 1.5rem; font-weight: 900; color: var(--gold); }
+    .info-card-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sections */
+    .dash-section { display: none; }
+    .dash-section.active { display: block; }
+    .section-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .section-title span { color: var(--gold); }
+
+    /* Profile */
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .profile-card { padding: 28px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); }
+    .profile-field { margin-bottom: 16px; }
+    .profile-field label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; }
+    .profile-field .field-val { font-size: 1rem; font-weight: 700; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); }
+
+    /* Booking Form */
+    .book-card { padding: 32px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); max-width: 600px; }
+    .services-selector { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; margin-bottom: 20px; }
+    .service-option {
+      padding: 14px 12px; border-radius: 12px; border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.03); cursor: pointer; text-align: center;
+      transition: all 0.3s; font-size: 0.85rem; font-weight: 600;
+    }
+    .service-option:hover { border-color: var(--gold2); color: var(--gold); }
+    .service-option.selected { border-color: var(--gold); background: rgba(255,215,0,0.08); color: var(--gold); }
+    .service-option .svc-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+
+    /* Appointments List */
+    .appointments-list { display: flex; flex-direction: column; gap: 14px; }
+    .appt-card {
+      padding: 20px 24px; border-radius: 14px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border); display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .appt-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .appt-info p { color: var(--text-muted); font-size: 0.85rem; }
+    .appt-status {
+      padding: 5px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 700;
+    }
+    .status-pending { background: rgba(255,165,0,0.15); color: #FFA500; border: 1px solid rgba(255,165,0,0.3); }
+    .status-confirmed { background: rgba(76,175,80,0.15); color: #4CAF50; border: 1px solid rgba(76,175,80,0.3); }
+    .status-done { background: rgba(100,100,255,0.15); color: #8888ff; border: 1px solid rgba(100,100,255,0.3); }
+    .empty-state { text-align: center; padding: 50px 20px; color: var(--text-muted); }
+    .empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+
+    /* Mobile */
+    @media(max-width:768px){
+      .sidebar { width: 100%; position: relative; top:0; border-left: none; border-bottom: 1px solid var(--glass-border); flex-direction: row; flex-wrap: wrap; padding: 12px; gap: 6px; }
+      .sidebar-user { display: none; }
+      .dash-main { margin-right: 0; padding: 20px 16px; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .dash-layout { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 60 60" fill="none"><defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs><path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#lg)"/><path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#lg)"/><path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#lg)"/><ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/><ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/><path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#lg)"/></svg>
+      </div>
+      <div class="logo-text"><span class="logo-ar">شاكال</span><span class="logo-en">SHAKAL OIL</span></div>
+    </a>
+    <span id="navWelcome" style="color:var(--gold);font-weight:700;font-size:0.9rem;"></span>
+  </div>
+</nav>
+
+<div class="dash-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar" id="avatarInitial">؟</div>
+      <div class="user-name" id="sidebarName">...</div>
+      <div class="user-email" id="sidebarEmail">...</div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-btn active" onclick="showSection('overview')"><span class="icon">🏠</span> الرئيسية</button>
+    <button class="sidebar-btn" onclick="showSection('profile')"><span class="icon">👤</span> بياناتي</button>
+    <button class="sidebar-btn" onclick="showSection('booking')"><span class="icon">📅</span> حجز موعد</button>
+    <button class="sidebar-btn" onclick="showSection('appointments')"><span class="icon">📋</span> مواعيدي</button>
+    <div class="sidebar-divider"></div>
+    <button class="sidebar-btn logout-btn" onclick="logout()"><span class="icon">🚪</span> تسجيل الخروج</button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- OVERVIEW -->
+    <div class="dash-section active" id="section-overview">
+      <div class="dash-header">
+        <h1>أهلاً، <span id="welcomeName">...</span> 👋</h1>
+        <p>إدارة مواعيدك وبياناتك بكل سهولة</p>
+      </div>
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-label">مواعيدك الكلية</div>
+          <div class="info-card-value" id="countTotal">0</div>
+          <div class="info-card-sub">موعد مسجّل</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">بانتظار التأكيد</div>
+          <div class="info-card-value" id="countPending" style="color:#FFA500">0</div>
+          <div class="info-card-sub">موعد معلّق</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">مواعيد مؤكدة</div>
+          <div class="info-card-value" id="countConfirmed" style="color:#4CAF50">0</div>
+          <div class="info-card-sub">موعد مؤكد</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-label">منجز</div>
+          <div class="info-card-value" id="countDone" style="color:#8888ff">0</div>
+          <div class="info-card-sub">موعد منجز</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.15);border-radius:16px;padding:24px;max-width:500px;">
+        <h3 style="color:var(--gold);margin-bottom:12px;">⚡ إجراء سريع</h3>
+        <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.9rem;">هل تريد حجز موعد جديد؟</p>
+        <button class="btn-gold" onclick="showSection('booking')">📅 احجز موعداً الآن</button>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="dash-section" id="section-profile">
+      <div class="section-title">👤 <span>بياناتي الشخصية</span></div>
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h3 style="margin-bottom:20px;color:var(--gold)">معلومات الحساب</h3>
+          <div class="profile-field"><label>الاسم الكامل</label><div class="field-val" id="pName">--</div></div>
+          <div class="profile-field"><label>البريد الإلكتروني</label><div class="field-val" id="pEmail">--</div></div>
+          <div class="profile-field"><label>رقم الهاتف</label><div class="field-val" id="pPhone">--</div></div>
+          <div class="profile-field"><label>تاريخ التسجيل</label><div class="field-val" id="pDate">--</div></div>
+        </div>
+        <div class="profile-card">
+          <h3 style="margin-bottom:20px;color:var(--gold)">تغيير كلمة المرور</h3>
+          <form id="changePassForm">
+            <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" name="newPass" placeholder="6 أحرف على الأقل" minlength="6" required/></div>
+            <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" name="confirmPass" placeholder="أعد كتابة كلمة المرور" required/></div>
+            <button type="submit" class="btn-glass" style="margin-top:8px">🔒 تحديث كلمة المرور</button>
+            <div id="passMsg" class="form-msg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOKING -->
+    <div class="dash-section" id="section-booking">
+      <div class="section-title">📅 <span>حجز موعد جديد</span></div>
+      <div class="book-card">
+        <form id="dashBookingForm">
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:18px;">اختر الخدمة التي تحتاجها:</p>
+          <div class="services-selector" id="servicesSelector">
+            <div class="service-option" data-val="oil_change" onclick="selectService(this)"><span class="svc-icon">🛢️</span>تبديل الزيت</div>
+            <div class="service-option" data-val="filter_change" onclick="selectService(this)"><span class="svc-icon">🔧</span>تبديل الفلاتر</div>
+            <div class="service-option" data-val="coolant" onclick="selectService(this)"><span class="svc-icon">💧</span>ماء التبريد</div>
+            <div class="service-option" data-val="tires" onclick="selectService(this)"><span class="svc-icon">🔩</span>نفخ الإطارات</div>
+            <div class="service-option" data-val="battery" onclick="selectService(this)"><span class="svc-icon">⚡</span>فحص البطارية</div>
+            <div class="service-option" data-val="full_service" onclick="selectService(this)"><span class="svc-icon">🏎️</span>صيانة شاملة</div>
+          </div>
+          <input type="hidden" name="service" id="selectedService"/>
+          <div class="form-group">
+            <label>نوع السيارة وموديلها</label>
+            <input type="text" name="carType" placeholder="مثال: تويوتا كامري 2022" required/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>التاريخ</label>
+              <input type="date" name="date" required/>
+            </div>
+            <div class="form-group">
+              <label>الوقت المفضل</label>
+              <select name="time" required>
+                <option value="">-- اختر --</option>
+                <option>9:00 صباحاً</option>
+                <option>10:00 صباحاً</option>
+                <option>11:00 صباحاً</option>
+                <option>12:00 ظهراً</option>
+                <option>2:00 عصراً</option>
+                <option>3:00 عصراً</option>
+                <option>4:00 عصراً</option>
+                <option>5:00 عصراً</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea name="notes" rows="3" placeholder="أي تفاصيل أخرى تريد إضافتها..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold btn-full">✅ تأكيد الحجز</button>
+          <div id="dashBookMsg" class="form-msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="dash-section" id="section-appointments">
+      <div class="section-title">📋 <span>مواعيدي</span></div>
+      <div class="appointments-list" id="appointmentsList">
+        <div class="empty-state"><div class="empty-icon">📭</div><p>جاري تحميل المواعيد...</p></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// Particles
+const pc = document.getElementById('particles');
+for(let i=0;i<20;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*3+1;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*8}s;opacity:${Math.random()*0.4+0.1};`;pc.appendChild(p);}
+
+const serviceLabels = {
+  oil_change:'تبديل الزيت', filter_change:'تبديل الفلاتر', coolant:'ماء التبريد',
+  tires:'نفخ الإطارات', battery:'فحص البطارية', full_service:'صيانة شاملة'
+};
+
+function showSection(id) {
+  document.querySelectorAll('.dash-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sidebar-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id)?.classList.add('active');
+  event?.target?.classList.add('active');
+  if(id==='appointments') loadAppointments();
+}
+
+function selectService(el) {
+  document.querySelectorAll('.service-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('selectedService').value = el.dataset.val;
+}
+
+// Set min date to today
+const dateInputs = document.querySelectorAll('input[type="date"]');
+const today = new Date().toISOString().split('T')[0];
+dateInputs.forEach(d=>d.min=today);
+
+async function initDashboard() {
+  try {
+    const { auth, db, onAuthStateChanged } = await import('./firebase-config.js');
+    const { doc, getDoc, collection, addDoc, query, where, getDocs, orderBy, serverTimestamp, updatePassword } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+    const { updatePassword: authUpdatePass } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+
+    onAuthStateChanged(auth, async(user) => {
+      if (!user) { window.location.href='login.html'; return; }
+
+      // Load user data
+      const snap = await getDoc(doc(db,'users',user.uid));
+      const data = snap.exists() ? snap.data() : {};
+      const name = data.name || user.email.split('@')[0];
+
+      document.getElementById('welcomeName').textContent = name;
+      document.getElementById('navWelcome').textContent = '👤 '+name;
+      document.getElementById('sidebarName').textContent = name;
+      document.getElementById('sidebarEmail').textContent = user.email;
+      document.getElementById('avatarInitial').textContent = name[0]?.toUpperCase() || '؟';
+      document.getElementById('pName').textContent = name;
+      document.getElementById('pEmail').textContent = user.email;
+      document.getElementById('pPhone').textContent = data.phone || '--';
+      document.getElementById('pDate').textContent = data.createdAt?.toDate?.()?.toLocaleDateString('ar-IQ') || '--';
+
+      // Load appointment counts
+      loadCounts(user.uid, db, collection, query, where, getDocs);
+
+      // Booking form
+      document.getElementById('dashBookingForm').addEventListener('submit', async(e) => {
+        e.preventDefault();
+        const formData = Object.fromEntries(new FormData(e.target));
+        const msg = document.getElementById('dashBookMsg');
+        if(!formData.service){msg.textContent='❌ اختر الخدمة أولاً';msg.className='form-msg error';return;}
+        try {
+          await addDoc(collection(db,'appointments'),{
+            ...formData, uid:user.uid, userName:name,
+            userEmail:user.email, userPhone:data.phone||'',
+            status:'pending', createdAt:serverTimestamp()
+          });
+          msg.textContent='✅ تم حجز موعدك بنجاح! سنتواصل معك قريباً.';
+          msg.className='form-msg success';
+          e.target.reset();
+          document.querySelectorAll('.service-option').forEach(o=>o.classList.remove('selected'));
+          loadCounts(user.uid,db,collection,query,where,getDocs);
+        } catch(err){
+          msg.textContent='❌ حدث خطأ، حاول مرة أخرى.';msg.className='form-msg error';
+        }
+      });
+
+      // Load appointments function
+      window.loadAppointments = async() => {
+        const list = document.getElementById('appointmentsList');
+        try {
+          const q = query(collection(db,'appointments'),where('uid','==',user.uid));
+          const snap = await getDocs(q);
+          if(snap.empty){
+            list.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><p>لا توجد مواعيد حتى الآن</p><button class="btn-gold" style="margin-top:16px" onclick="showSection(\'booking\')">احجز موعدك الأول</button></div>';
+            return;
+          }
+          const items = [];
+          snap.forEach(d=>items.push({id:d.id,...d.data()}));
+          items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+          list.innerHTML = items.map(a=>`
+            <div class="appt-card">
+              <div class="appt-info">
+                <h4>${serviceLabels[a.service]||a.service}</h4>
+                <p>🚗 ${a.carType} &nbsp;|&nbsp; 📅 ${a.date} &nbsp;|&nbsp; 🕐 ${a.time}</p>
+                ${a.notes?`<p style="margin-top:4px;color:var(--text-muted);font-size:0.82rem">📝 ${a.notes}</p>`:''}
+              </div>
+              <span class="appt-status status-${a.status||'pending'}">${a.status==='confirmed'?'✅ مؤكد':a.status==='done'?'✔️ منجز':'⏳ بانتظار التأكيد'}</span>
+            </div>
+          `).join('');
+        } catch(err){ list.innerHTML='<div class="empty-state"><p>خطأ في تحميل البيانات</p></div>'; }
+      };
+
+      // Change password
+      document.getElementById('changePassForm').addEventListener('submit', async(e)=>{
+        e.preventDefault();
+        const {newPass,confirmPass} = Object.fromEntries(new FormData(e.target));
+        const msg = document.getElementById('passMsg');
+        if(newPass!==confirmPass){msg.textContent='❌ كلمتا المرور غير متطابقتين';msg.className='form-msg error';return;}
+        try{ await authUpdatePass(user,newPass); msg.textContent='✅ تم تغيير كلمة المرور'; msg.className='form-msg success'; }
+        catch(err){ msg.textContent='❌ '+err.message; msg.className='form-msg error'; }
+      });
+    });
+  } catch(e){ window.location.href='login.html'; }
+}
+
+async function loadCounts(uid, db, collection, query, where, getDocs) {
+  try {
+    const q = query(collection(db,'appointments'),where('uid','==',uid));
+    const snap = await getDocs(q);
+    let total=0,pending=0,confirmed=0,done=0;
+    snap.forEach(d=>{ total++; const s=d.data().status||'pending'; if(s==='pending')pending++; else if(s==='confirmed')confirmed++; else if(s==='done')done++; });
+    document.getElementById('countTotal').textContent=total;
+    document.getElementById('countPending').textContent=pending;
+    document.getElementById('countConfirmed').textContent=confirmed;
+    document.getElementById('countDone').textContent=done;
+  } catch(e){}
+}
+
+async function logout() {
+  try {
+    const { auth } = await import('./firebase-config.js');
+    const { signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+    await signOut(auth);
+    window.location.href='index.html';
+  } catch(e){ window.location.href='index.html'; }
+}
+window.logout = logout;
+window.showSection = showSection;
+window.selectService = selectService;
+
+initDashboard();
+</script>
+</body>
+</html>

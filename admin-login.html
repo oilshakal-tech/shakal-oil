@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>دخول الإدارة - شاكال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .auth-page { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:120px 24px 60px; background:radial-gradient(ellipse at 50% 0%, rgba(255,50,50,0.08) 0%, transparent 60%), var(--dark); }
+    .auth-card { width:100%; max-width:420px; padding:44px 36px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,50,50,0.2); border-radius:20px; backdrop-filter:blur(20px); }
+    .auth-logo { text-align:center; margin-bottom:20px; font-size:3rem; }
+    .auth-title { font-size:1.5rem; font-weight:900; text-align:center; margin-bottom:6px; }
+    .auth-sub { text-align:center; color:var(--text-muted); font-size:0.85rem; margin-bottom:28px; }
+    .admin-badge { display:inline-block; padding:4px 14px; border-radius:50px; background:rgba(255,50,50,0.1); border:1px solid rgba(255,50,50,0.3); color:#ff5555; font-size:0.75rem; font-weight:700; margin:0 auto 16px; display:block; text-align:center; }
+    .back-link { text-align:center; margin-top:16px; }
+    .back-link a { color:var(--text-muted); font-size:0.85rem; }
+    .back-link a:hover { color:var(--gold); }
+  </style>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<nav class="navbar"><div class="nav-container"><a href="index.html" class="logo-wrap"><div class="logo-icon"><svg viewBox="0 0 60 60" fill="none"><defs><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs><path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#lg)"/><path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#lg)"/><path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#lg)"/><ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/><ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/><path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#lg)"/></svg></div><div class="logo-text"><span class="logo-ar">شاكال</span><span class="logo-en">SHAKAL OIL</span></div></a></div></nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">🔐</div>
+    <span class="admin-badge">🛡️ لوحة الإدارة</span>
+    <h1 class="auth-title">دخول الإدارة</h1>
+    <p class="auth-sub">هذه الصفحة مخصصة لإدارة الموقع فقط</p>
+    <form id="adminLoginForm">
+      <div class="form-group"><label>البريد الإلكتروني</label><input type="email" name="email" placeholder="admin@shakal.com" required/></div>
+      <div class="form-group"><label>كلمة المرور</label><input type="password" name="password" placeholder="••••••••" required/></div>
+      <button type="submit" class="btn-gold btn-full" style="margin-top:8px;background:linear-gradient(135deg,#ff5555,#cc0000);color:white;">🔑 دخول الإدارة</button>
+      <div id="adminMsg" class="form-msg"></div>
+    </form>
+    <div class="back-link"><a href="login.html">← عودة لتسجيل الدخول</a></div>
+  </div>
+</div>
+
+<script>
+const pc=document.getElementById('particles');
+for(let i=0;i<15;i++){const p=document.createElement('div');p.className='particle';const s=Math.random()*3+1;p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*8}s;opacity:${Math.random()*0.4+0.1};`;pc.appendChild(p);}
+
+async function initAdminLogin(){
+  try {
+    const { auth, db, onAuthStateChanged } = await import('./firebase-config.js');
+    const { signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+    const { doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js");
+
+    onAuthStateChanged(auth, async(user)=>{
+      if(user){
+        const snap = await getDoc(doc(db,'users',user.uid));
+        if(snap.exists() && snap.data().role==='admin') window.location.href='admin.html';
+      }
+    });
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async(e)=>{
+      e.preventDefault();
+      const {email,password} = Object.fromEntries(new FormData(e.target));
+      const msg = document.getElementById('adminMsg');
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const snap = await getDoc(doc(db,'users',cred.user.uid));
+        if(snap.exists() && snap.data().role==='admin'){
+          window.location.href='admin.html';
+        } else {
+          msg.textContent='❌ ليس لديك صلاحية الوصول للإدارة';
+          msg.className='form-msg error';
+          const { signOut } = await import("https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js");
+          await signOut(auth);
+        }
+      } catch(err){
+        msg.textContent='❌ البريد أو كلمة المرور غير صحيحة';
+        msg.className='form-msg error';
+      }
+    });
+  } catch(e){ console.warn('Firebase not configured'); }
+}
+initAdminLogin();
+</script>
+</body>
+</html>

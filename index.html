@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شاكال - زيوت السيارات الفاخرة</title>
+  <meta name="description" content="شاكال لزيوت السيارات - أفضل زيوت وخدمات صيانة السيارات في العراق. احجز موعدك الآن!" />
+  <meta property="og:title" content="شاكال - زيوت السيارات الفاخرة" />
+  <meta property="og:description" content="خدمات تبديل الزيوت والفلاتر وصيانة السيارات بأعلى جودة" />
+  <meta property="og:image" content="https://shakal-oil.web.app/og-image.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase -->
+  <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+
+<!-- ====== PARTICLES BACKGROUND ====== -->
+<div class="particles" id="particles"></div>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo-wrap">
+      <div class="logo-icon">
+        <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#FFD700"/>
+              <stop offset="100%" style="stop-color:#FF8C00"/>
+            </linearGradient>
+          </defs>
+          <!-- Jackal head silhouette -->
+          <ellipse cx="30" cy="22" rx="16" ry="14" fill="url(#logoGrad)" opacity="0.15"/>
+          <path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#logoGrad)"/>
+          <path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#logoGrad)"/>
+          <path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#logoGrad)"/>
+          <ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#0a0a0a"/>
+          <ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#0a0a0a"/>
+          <ellipse cx="24.8" cy="19" rx="1.2" ry="1.5" fill="#FFD700"/>
+          <ellipse cx="36.8" cy="19" rx="1.2" ry="1.5" fill="#FFD700"/>
+          <path d="M26 29 Q30 32 34 29" stroke="#0a0a0a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Oil drop -->
+          <path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#logoGrad)" opacity="0.9"/>
+          <path d="M28 53 C28 51 29 50 30 50" stroke="white" stroke-width="1" opacity="0.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-ar">شاكال</span>
+        <span class="logo-en">SHAKAL OIL</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">الرئيسية</a></li>
+      <li><a href="#services" onclick="closeMenu()">خدماتنا</a></li>
+      <li><a href="#brands" onclick="closeMenu()">الماركات</a></li>
+      <li><a href="#booking" onclick="closeMenu()">حجز موعد</a></li>
+      <li><a href="#contact" onclick="closeMenu()">تواصل معنا</a></li>
+      <li><a href="login.html" class="btn-nav-login">تسجيل الدخول</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="home">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 الأفضل في العراق</div>
+    <div class="hero-logo-big">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.3"/>
+            <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:0"/>
+          </radialGradient>
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFD700"/>
+            <stop offset="50%" style="stop-color:#FFA500"/>
+            <stop offset="100%" style="stop-color:#FF6B00"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="60" cy="60" r="55" fill="url(#heroGlow)"/>
+        <circle cx="60" cy="60" r="50" fill="rgba(255,215,0,0.05)" stroke="rgba(255,215,0,0.2)" stroke-width="1"/>
+        <!-- Jackal head big -->
+        <path d="M28 56 C20 40 24 20 36 16 L44 28 C38 32 36 40 40 48Z" fill="url(#heroGrad)" filter="url(#glow)"/>
+        <path d="M92 56 C100 40 96 20 84 16 L76 28 C82 32 84 40 80 48Z" fill="url(#heroGrad)" filter="url(#glow)"/>
+        <path d="M40 48 C40 28 50 16 60 16 C70 16 80 28 80 48 C80 64 72 76 60 80 C48 76 40 64 40 48Z" fill="url(#heroGrad)" filter="url(#glow)"/>
+        <ellipse cx="48" cy="40" rx="6" ry="7" fill="#050505"/>
+        <ellipse cx="72" cy="40" rx="6" ry="7" fill="#050505"/>
+        <ellipse cx="49.5" cy="38" rx="2.5" ry="3" fill="#FFD700"/>
+        <ellipse cx="73.5" cy="38" rx="2.5" ry="3" fill="#FFD700"/>
+        <path d="M52 58 Q60 64 68 58" stroke="#050505" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Oil drop bottom -->
+        <path d="M60 88 C60 88 50 104 50 110 C50 116 54 120 60 120 C66 120 70 116 70 110 C70 104 60 88 60 88Z" fill="url(#heroGrad)" filter="url(#glow)"/>
+        <path d="M56 107 C56 103 58 101 60 101" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">
+      <span class="gold-text">شاكال</span>
+      <br/>لزيوت السيارات
+    </h1>
+    <p class="hero-sub">أعلى جودة · أسرع خدمة · أفضل أسعار</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-gold">احجز موعدك الآن</a>
+      <a href="#services" class="btn-glass">استعرض خدماتنا</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">+500</span>
+        <span class="stat-label">عميل راضٍ</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">+20</span>
+        <span class="stat-label">ماركة عالمية</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">5★</span>
+        <span class="stat-label">تقييم العملاء</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>مرر للأسفل</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ====== SERVICES ====== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">⚙️ خدماتنا</span>
+      <h2>كل ما تحتاجه سيارتك</h2>
+      <p>نقدم خدمات صيانة متكاملة بأعلى معايير الجودة</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card glass-card">
+        <div class="service-icon">🛢️</div>
+        <h3>تبديل الزيوت</h3>
+        <p>تبديل زيت المحرك بأعلى جودة من أفضل الماركات العالمية مع فحص شامل</p>
+        <div class="service-tag">الأكثر طلباً</div>
+      </div>
+      <div class="service-card glass-card">
+        <div class="service-icon">🔧</div>
+        <h3>تبديل الفلاتر</h3>
+        <p>تبديل فلتر الزيت، فلتر الهواء، فلتر الوقود، فلتر الكابين بقطع أصلية</p>
+      </div>
+      <div class="service-card glass-card">
+        <div class="service-icon">💧</div>
+        <h3>تبديل ماء الرادياتير</h3>
+        <p>تغيير ماء التبريد وتنظيف دورة التبريد للحفاظ على المحرك من الحرارة</p>
+      </div>
+      <div class="service-card glass-card">
+        <div class="service-icon">🔩</div>
+        <h3>نفخ وتوازن الإطارات</h3>
+        <p>فحص ضغط الإطارات وتوازنها لضمان أمان وسلامة القيادة</p>
+      </div>
+      <div class="service-card glass-card">
+        <div class="service-icon">⚡</div>
+        <h3>فحص البطارية</h3>
+        <p>فحص شامل للبطارية والأنظمة الكهربائية وتغييرها عند الحاجة</p>
+      </div>
+      <div class="service-card glass-card">
+        <div class="service-icon">🏎️</div>
+        <h3>صيانة شاملة</h3>
+        <p>فحص شامل لجميع سوائل السيارة والمكونات الميكانيكية الأساسية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BRANDS ====== -->
+<section class="section brands-section" id="brands">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">🏆 ماركاتنا</span>
+      <h2>زيوت عالمية معتمدة</h2>
+      <p>نعمل مع أفضل الماركات العالمية لزيوت السيارات</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-card glass-card">
+        <div class="brand-img zepro-card">
+          <div class="oil-can-visual zepro-v">
+            <div class="can-body">
+              <div class="can-label dark-label">
+                <span class="brand-name-big">ZEPRO</span>
+                <span class="brand-spec">EURO SPEC</span>
+                <span class="brand-grade">10W-30</span>
+                <span class="brand-type">100% Synthetic</span>
+              </div>
+              <div class="can-stripe gold-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>ZEPRO</h3>
+        <p>زيت ياباني 100% صناعي - Euro Spec & Eco Medalist</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="brand-card glass-card">
+        <div class="brand-img mobil-card">
+          <div class="oil-can-visual mobil-v">
+            <div class="can-body">
+              <div class="can-label red-label">
+                <span class="brand-name-big mobil-name">Mobil 1</span>
+                <span class="brand-spec">Full Synthetic</span>
+                <span class="brand-grade">5W-30</span>
+                <span class="brand-logo-dot">●</span>
+              </div>
+              <div class="can-stripe red-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>Mobil 1</h3>
+        <p>زيت أمريكي الأقوى عالمياً - حماية فائقة للمحرك</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="brand-card glass-card">
+        <div class="brand-img castrol-card">
+          <div class="oil-can-visual castrol-v">
+            <div class="can-body">
+              <div class="can-label green-label">
+                <span class="brand-name-big castrol-name">CASTROL</span>
+                <span class="brand-spec">EDGE</span>
+                <span class="brand-grade">0W-40</span>
+                <span class="brand-type">Titanium FST</span>
+              </div>
+              <div class="can-stripe green-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>Castrol</h3>
+        <p>زيت بريطاني EDGE - تقنية Titanium للحماية القصوى</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="brand-card glass-card">
+        <div class="brand-img shell-card">
+          <div class="oil-can-visual shell-v">
+            <div class="can-body">
+              <div class="can-label yellow-label">
+                <span class="brand-name-big shell-name">Shell</span>
+                <span class="brand-spec">HELIX ULTRA</span>
+                <span class="brand-grade">5W-40</span>
+                <span class="brand-type">PurePlus Tech</span>
+              </div>
+              <div class="can-stripe yellow-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>Shell Helix</h3>
+        <p>زيت هولندي فائق - تقنية PurePlus من الغاز الطبيعي</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="brand-card glass-card">
+        <div class="brand-img total-card">
+          <div class="oil-can-visual total-v">
+            <div class="can-body">
+              <div class="can-label blue-label">
+                <span class="brand-name-big total-name">TotalEnergies</span>
+                <span class="brand-spec">QUARTZ</span>
+                <span class="brand-grade">5W-30</span>
+                <span class="brand-type">Ineo ECS</span>
+              </div>
+              <div class="can-stripe blue-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>TotalEnergies</h3>
+        <p>زيت فرنسي Quartz - خبرة أكثر من 100 عام في صناعة الزيوت</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+      <div class="brand-card glass-card">
+        <div class="brand-img liqui-card">
+          <div class="oil-can-visual liqui-v">
+            <div class="can-body">
+              <div class="can-label silver-label">
+                <span class="brand-name-big liqui-name">LIQUI<br/>MOLY</span>
+                <span class="brand-spec">TOP TEC</span>
+                <span class="brand-grade">5W-30</span>
+                <span class="brand-type">German Quality</span>
+              </div>
+              <div class="can-stripe silver-stripe"></div>
+            </div>
+            <div class="can-handle"></div>
+          </div>
+        </div>
+        <h3>Liqui Moly</h3>
+        <p>زيت ألماني Top Tec - جودة ألمانية بامتياز</p>
+        <div class="brand-stars">⭐⭐⭐⭐⭐</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BOOKING ====== -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">📅 حجز موعد</span>
+      <h2>احجز موعدك الآن</h2>
+      <p>سجّل الدخول لحجز موعد وإدارة بياناتك</p>
+    </div>
+    <div class="booking-wrapper glass-card">
+      <div id="bookingGuestMsg" class="booking-guest">
+        <div class="lock-icon">🔐</div>
+        <h3>يرجى تسجيل الدخول لحجز موعد</h3>
+        <p>سجّل حساباً مجانياً أو سجّل الدخول لإدارة مواعيدك وبياناتك</p>
+        <div class="booking-auth-btns">
+          <a href="register.html" class="btn-gold">إنشاء حساب جديد</a>
+          <a href="login.html" class="btn-glass">تسجيل الدخول</a>
+        </div>
+      </div>
+      <div id="bookingForm" class="booking-form" style="display:none">
+        <form id="appointmentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوع الخدمة</label>
+              <select name="service" required>
+                <option value="">-- اختر الخدمة --</option>
+                <option value="oil_change">تبديل الزيت</option>
+                <option value="filter_change">تبديل الفلاتر</option>
+                <option value="coolant">تبديل ماء التبريد</option>
+                <option value="tires">نفخ وتوازن الإطارات</option>
+                <option value="battery">فحص البطارية</option>
+                <option value="full_service">صيانة شاملة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>نوع السيارة</label>
+              <input type="text" name="carType" placeholder="مثال: تويوتا كامري 2022" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>التاريخ</label>
+              <input type="date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label>الوقت</label>
+              <select name="time" required>
+                <option value="">-- اختر الوقت --</option>
+                <option value="09:00">9:00 صباحاً</option>
+                <option value="10:00">10:00 صباحاً</option>
+                <option value="11:00">11:00 صباحاً</option>
+                <option value="12:00">12:00 ظهراً</option>
+                <option value="14:00">2:00 عصراً</option>
+                <option value="15:00">3:00 عصراً</option>
+                <option value="16:00">4:00 عصراً</option>
+                <option value="17:00">5:00 عصراً</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <textarea name="notes" rows="3" placeholder="أي تفاصيل إضافية..."></textarea>
+          </div>
+          <button type="submit" class="btn-gold btn-full">✅ تأكيد الحجز</button>
+          <div id="bookingMsg" class="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MAP ====== -->
+<section class="section map-section" id="location">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">📍 موقعنا</span>
+      <h2>أين نحن؟</h2>
+      <p>اضغط على الخريطة لتفتح الموقع في Google Maps وتحصل على الاتجاهات</p>
+    </div>
+    <div class="map-wrapper glass-card" onclick="openMap()">
+      <div class="map-overlay">
+        <div class="map-pin-big">📍</div>
+        <h3>شاكال لزيوت السيارات</h3>
+        <p>العراق - بغداد</p>
+        <span class="map-btn">🗺️ افتح في خرائط Google</span>
+      </div>
+      <iframe
+        src="https://maps.google.com/maps?q=33.164848,44.439926&z=16&output=embed"
+        width="100%"
+        height="400"
+        style="border:0;border-radius:16px;pointer-events:none;"
+        allowfullscreen=""
+        loading="lazy">
+      </iframe>
+    </div>
+    <div class="map-actions">
+      <a href="https://maps.google.com/?q=33.164848,44.439926" target="_blank" class="btn-gold">🗺️ افتح في Google Maps</a>
+      <a href="https://waze.com/ul?ll=33.164848,44.439926&navigate=yes" target="_blank" class="btn-glass">📡 افتح في Waze</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CONTACT ====== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">📞 تواصل معنا</span>
+      <h2>نحن هنا لخدمتك</h2>
+      <p>تواصل معنا عبر أي وسيلة تفضلها</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-card glass-card">
+          <div class="contact-icon">📞</div>
+          <h3>اتصل بنا</h3>
+          <a href="tel:+9647734735149" class="contact-link">+964 773 473 5149</a>
+        </div>
+        <div class="contact-card glass-card">
+          <div class="contact-icon">💬</div>
+          <h3>واتساب</h3>
+          <a href="https://wa.me/9647734735149" target="_blank" class="contact-link">راسلنا الآن</a>
+        </div>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@oilshakal" target="_blank" class="social-btn tiktok-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.26 8.26 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            TikTok
+          </a>
+          <a href="https://www.instagram.com/oilshakal/" target="_blank" class="social-btn insta-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61591248457272" target="_blank" class="social-btn fb-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form glass-card" id="contactForm">
+          <h3>أرسل رسالتك</h3>
+          <div class="form-group">
+            <label>الاسم</label>
+            <input type="text" name="name" placeholder="اسمك الكريم" required />
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" name="phone" placeholder="+964 7XX XXX XXXX" required />
+          </div>
+          <div class="form-group">
+            <label>الرسالة</label>
+            <textarea name="message" rows="4" placeholder="اكتب رسالتك هنا..." required></textarea>
+          </div>
+          <button type="submit" class="btn-gold btn-full">📨 إرسال الرسالة</button>
+          <div id="contactMsg" class="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <div class="logo-icon small">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="fGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF8C00"/></linearGradient></defs>
+              <path d="M14 28 C10 20 12 10 18 8 L22 14 C19 16 18 20 20 24Z" fill="url(#fGrad)"/>
+              <path d="M46 28 C50 20 48 10 42 8 L38 14 C41 16 42 20 40 24Z" fill="url(#fGrad)"/>
+              <path d="M20 24 C20 14 25 8 30 8 C35 8 40 14 40 24 C40 32 36 38 30 40 C24 38 20 32 20 24Z" fill="url(#fGrad)"/>
+              <ellipse cx="24" cy="20" rx="3" ry="3.5" fill="#050505"/>
+              <ellipse cx="36" cy="20" rx="3" ry="3.5" fill="#050505"/>
+              <path d="M26 29 Q30 32 34 29" stroke="#050505" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M30 44 C30 44 25 52 25 55 C25 58 27.5 60 30 60 C32.5 60 35 58 35 55 C35 52 30 44 30 44Z" fill="url(#fGrad)"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-ar">شاكال</span>
+            <span class="logo-en">SHAKAL OIL</span>
+          </div>
+        </div>
+        <p>أفضل خدمات تبديل الزيوت وصيانة السيارات في العراق</p>
+      </div>
+      <div class="footer-links">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#brands">الماركات</a></li>
+          <li><a href="#booking">حجز موعد</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل معنا</h4>
+        <p>📞 <a href="tel:+9647734735149">+964 773 473 5149</a></p>
+        <p>📍 بغداد، العراق</p>
+        <div class="footer-social">
+          <a href="https://www.tiktok.com/@oilshakal" target="_blank">TikTok</a>
+          <a href="https://www.instagram.com/oilshakal/" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61591248457272" target="_blank">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 شاكال لزيوت السيارات - جميع الحقوق محفوظة</p>
+      <p>تصميم بـ ❤️ لخدمة عملائنا الكرام</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
